@@ -163,24 +163,55 @@ export async function promisedStringifyJSON(value: any) {
   });
 }
 
+export function normalizeChannelID(id: string): string {
+  let decoded = id.trim();
+  try {
+    decoded = decodeURIComponent(decoded);
+  } catch {
+    // Keep original string if percent-encoding is malformed
+  }
+  return decoded.normalize("NFC").toLowerCase();
+}
+
+export function resolveSupportedLang(
+  supportedLangs: SupportedLangs,
+  lang: string,
+  visited = new Set<string>(),
+): Record<string, string> | null {
+  if (!lang) return null;
+
+  const findKey = (target: string): string | undefined => {
+    if (target in supportedLangs) return target;
+    const lower = target.toLowerCase();
+    return Object.keys(supportedLangs).find((k) => k.toLowerCase() === lower);
+  };
+
+  let matchedKey = findKey(lang);
+  if (!matchedKey && lang.includes("-")) {
+    matchedKey = findKey(lang.split("-")[0] ?? "");
+  }
+  if (!matchedKey || visited.has(matchedKey)) return null;
+
+  visited.add(matchedKey);
+  const entry = supportedLangs[matchedKey];
+  if (!entry) return null;
+
+  if (typeof entry === "object" && "__same__" in entry) {
+    const sameLang = entry.__same__;
+    return sameLang
+      ? resolveSupportedLang(supportedLangs, sameLang, visited)
+      : null;
+  }
+
+  return entry as Record<string, string>;
+}
+
 export function replaceLangKeys(
   supportedLangs: SupportedLangs,
   lang: string,
   str: string,
 ): string {
-  const resolveLang = (language: string): Record<string, string> | null => {
-    const entry = supportedLangs[language];
-    if (!entry) return null;
-
-    if (typeof entry === "object" && "__same__" in entry) {
-      const sameLang = entry.__same__;
-      return sameLang ? resolveLang(sameLang) : null;
-    }
-
-    return entry as Record<string, string>;
-  };
-
-  const resolvedLang = resolveLang(lang);
+  const resolvedLang = resolveSupportedLang(supportedLangs, lang);
   if (!resolvedLang) {
     console.warn(`Language "${lang}" not found or could not be resolved.`);
     return str;

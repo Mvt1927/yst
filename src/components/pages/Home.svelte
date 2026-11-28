@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onDestroy, onMount } from "svelte";
-  import { delay, isRightSite } from "src/utils/helper";
+  import { delay, isRightSite, normalizeChannelID } from "src/utils/helper";
   import { runtime, type RuntimeMessage } from "src/utils/communication";
   import {
     channelIDsWritable as channelIDs,
@@ -91,10 +91,11 @@
     }
 
     if ($channelIDs !== currentSubs) {
+      const normalizedCurrentPageSubs = $channelIDs.map(normalizeChannelID);
       let notFoundList: string[];
       if (mode) {
         notFoundList = currentSubs.filter(
-          (elem) => !$channelIDs.includes(elem.toLowerCase()),
+          (elem) => !normalizedCurrentPageSubs.includes(normalizeChannelID(elem)),
         );
 
         if (notFoundList.length === 0) {
@@ -104,7 +105,7 @@
         }
       } else {
         notFoundList = currentSubs.filter((elem) =>
-          $channelIDs.includes(elem.toLowerCase()),
+          normalizedCurrentPageSubs.includes(normalizeChannelID(elem)),
         );
 
         if (notFoundList.length === 0) {
@@ -114,7 +115,7 @@
         }
       }
 
-      saveChannelsIds(notFoundList);
+      saveChannelsIds(notFoundList.map(normalizeChannelID));
     }
     return;
   }
@@ -181,8 +182,9 @@
 
       setStatus(`Starting to ${un}subscribe to the channels`);
       for (let indexMain = 0; indexMain < len; indexMain++) {
-        const currentChannelID = copyList[indexMain];
-        if (!currentChannelID) continue;
+        const rawChannelID = copyList[indexMain];
+        if (!rawChannelID) continue;
+        const currentChannelID = normalizeChannelID(rawChannelID);
         // Sending webpage change action
         if (mode) {
           ready = false;
@@ -371,7 +373,10 @@
   function channelsIdsStringSave(listStr: string = channelPathsText) {
     const toastId = toast.loading("Saving...");
     const l = channelsIdsParse(
-      listStr.split(",").map((value) => value.trim().toLowerCase()),
+      listStr
+        .split(",")
+        .map((value) => normalizeChannelID(value))
+        .filter((value) => value.length > 0),
     );
     if (l === undefined) {
       toast.error("Save unsuccessful", {

@@ -4,10 +4,16 @@ import {
   getXpathFromElement,
   getXpathFromElements,
   isXPathExpressionExists,
-  replaceLangKeys, type SupportedLangs
+  normalizeChannelID,
+  replaceLangKeys,
+  resolveSupportedLang,
+  type SupportedLangs,
 } from "src/utils/helper";
 import log from "src/utils/logger";
-import type { XPathModel } from "src/utils/xpaths";
+import {
+  xpathValues as defaultXpathValues,
+  type XPathModel,
+} from "src/utils/xpaths";
 
 let isRunning: boolean = false;
 let stop: boolean = false;
@@ -16,11 +22,71 @@ let isNotTabRegister = true;
 let lang = "en";
 
 function getAlreadySubscribeXpath(channelID: string) {
-  return xpathValues.ALREADY_SUBSCRIBE.replace("{{channelID}}", channelID);
+  return xpathValues.ALREADY_SUBSCRIBE.replace(
+    "{{channelID}}",
+    normalizeChannelID(channelID),
+  );
 }
 
 function getSubscribeButton(channelID: string) {
-  return xpathValues.SUBSCRIBE_BTN.replace("{{channelID}}", channelID);
+  return xpathValues.SUBSCRIBE_BTN.replace(
+    "{{channelID}}",
+    normalizeChannelID(channelID),
+  );
+}
+
+function findChannelActionButton(
+  channelID: string,
+  labelKey: "subscribe" | "subscribed",
+): HTMLElement | undefined {
+  if (typeof document === "undefined" || !xpathValues) return undefined;
+  const resolvedLang = resolveSupportedLang(xpathValues.SUPPORTED_LANGS, lang);
+  const expectedLabel = resolvedLang?.[labelKey]?.normalize("NFC").trim();
+  if (!expectedLabel) return undefined;
+
+  const targetID = normalizeChannelID(channelID);
+  const containers = document.querySelectorAll(
+    "ytd-channel-renderer, yt-page-header-view-model, #info-section",
+  );
+
+  for (const container of containers) {
+    let matchedChannel = false;
+
+    const links = container.querySelectorAll("a[href]");
+    for (const link of links) {
+      const href = link.getAttribute("href");
+      if (isValidChannelPath(href)) {
+        if (normalizeChannelID(removeAtNSlash(href!)) === targetID) {
+          matchedChannel = true;
+          break;
+        }
+      }
+    }
+
+    if (!matchedChannel) {
+      const textEls = container.querySelectorAll(
+        "yt-formatted-string, span, #channel-handle",
+      );
+      for (const el of textEls) {
+        if (normalizeChannelID(el.textContent ?? "") === targetID) {
+          matchedChannel = true;
+          break;
+        }
+      }
+    }
+
+    if (!matchedChannel) continue;
+
+    const buttons = container.querySelectorAll("button");
+    for (const btn of buttons) {
+      const btnText = (btn.textContent ?? "").normalize("NFC").trim();
+      if (btnText === expectedLabel) {
+        return btn as HTMLElement;
+      }
+    }
+  }
+
+  return undefined;
 }
 
 function replaceLang(str: string, supportedLangs: SupportedLangs) {
@@ -51,7 +117,7 @@ async function searchChannel(channelID: string) {
       search.dispatchEvent(new KeyboardEvent("keypress", { key: "Tab" }));
       await delay(100);
     }
-    search.value = channelID;
+    search.value = normalizeChannelID(channelID);
     search.dispatchEvent(new KeyboardEvent("keydown", { keyCode: 13 }));
     return true;
   }
@@ -178,7 +244,7 @@ async function parseHref() {
       }
       const path = l.getAttribute("href");
       if (isValidChannelPath(path)) {
-        channelsPaths.push(removeAtNSlash(path!).toLowerCase());
+        channelsPaths.push(normalizeChannelID(removeAtNSlash(path!)));
       }
     }
     return channelsPaths;
@@ -209,7 +275,10 @@ async function acceptSignalSend() {
 
 async function isAlreadySubscribe(channelID: string) {
   for (let index = 0; index < 2; index++) {
-    if (await isXPathExpressionExists(getAlreadySubscribeXpath(channelID))) {
+    if (
+      (await isXPathExpressionExists(getAlreadySubscribeXpath(channelID))) ||
+      findChannelActionButton(channelID, "subscribed") !== undefined
+    ) {
       return true;
     }
     await delay(100);
@@ -221,7 +290,9 @@ async function subSubNow(channelID: string) {
   let subButton: HTMLElement | undefined;
 
   for (let index = 0; index < 3; index++) {
-    subButton = await getXpathFromElement(getSubscribeButton(channelID));
+    subButton =
+      (await getXpathFromElement(getSubscribeButton(channelID))) ??
+      findChannelActionButton(channelID, "subscribe");
     if (subButton) {
       subButton.click();
       break;
@@ -275,7 +346,9 @@ async function unSubSubNow(channelID: string) {
 
   let unSubButton: HTMLElement | undefined;
   for (let index = 0; index < 3; index++) {
-    unSubButton = await getXpathFromElement(getAlreadySubscribeXpath(channelID));
+    unSubButton =
+      (await getXpathFromElement(getAlreadySubscribeXpath(channelID))) ??
+      findChannelActionButton(channelID, "subscribed");
     if (unSubButton) {
       break;
     }
@@ -286,7 +359,12 @@ async function unSubSubNow(channelID: string) {
     unSubButton.click();
     await delay(50);
     for (let index = 0; index < 3; index++) {
-      const unSub1 = await getXpathFromElement(xpathValues.UNSUB1);
+      let unSub1 = await getXpathFromElement(xpathValues.UNSUB1);
+      if (!unSub1 && xpathValues.UNSUB1.includes("Hủy")) {
+        unSub1 = await getXpathFromElement(
+          xpathValues.UNSUB1.replace("Hủy", "Huỷ"),
+        );
+      }
       if (unSub1) {
         unSub1.click();
         await delay(50);
@@ -295,7 +373,10 @@ async function unSubSubNow(channelID: string) {
           if (unSub2) {
             unSub2.click();
             await delay(50);
-            if (await isXPathExpressionExists(getSubscribeButton(channelID))) {
+            if (
+              (await isXPathExpressionExists(getSubscribeButton(channelID))) ||
+              findChannelActionButton(channelID, "subscribe") !== undefined
+            ) {
               await runtime.send({
                 to: "option",
                 status: {
@@ -316,7 +397,10 @@ async function unSubSubNow(channelID: string) {
   }
 
   // If unsubscribe button was not found, check if it's because channel is already unsubscribed
-  if (await isXPathExpressionExists(getSubscribeButton(channelID))) {
+  if (
+    (await isXPathExpressionExists(getSubscribeButton(channelID))) ||
+    findChannelActionButton(channelID, "subscribe") !== undefined
+  ) {
     await runtime.send({
       to: "option",
       status: {
@@ -332,7 +416,7 @@ async function unSubSubNow(channelID: string) {
 
 async function isInSupportedLanguage() {
   lang = typeof document !== "undefined" ? document.documentElement.lang : "en";
-  return lang in xpathValues.SUPPORTED_LANGS;
+  return resolveSupportedLang(xpathValues.SUPPORTED_LANGS, lang) !== null;
 }
 
 export async function parseData({ status, to: type }: RuntimeMessage) {
@@ -395,13 +479,19 @@ export async function parseData({ status, to: type }: RuntimeMessage) {
       await readySignalSend();
       break;
     case "xpathValues":
-      xpathValues = replaceAllLangKeysFlat(status.xpathValues);
+      xpathValues = replaceAllLangKeysFlat({
+        ...status.xpathValues,
+        SUPPORTED_LANGS: {
+          ...defaultXpathValues.SUPPORTED_LANGS,
+          ...status.xpathValues.SUPPORTED_LANGS,
+        },
+      });
       if (!(await isInSupportedLanguage())) {
         await runtime.send({
           to: "option",
           status: {
             code: "langError",
-            msg: "Unfortunately, YST currently only works when the YouTube page language is set to English (US). Please click on your profile icon (in the top right corner) > Language to switch to English (US).",
+            msg: `Unfortunately, YST does not support your current YouTube language (${lang}). Supported languages: ${Object.keys(xpathValues.SUPPORTED_LANGS).join(", ")}. Please click on your profile icon (in the top right corner) > Language to switch to a supported language (e.g. English or Tiếng Việt).`,
           },
         });
         return;

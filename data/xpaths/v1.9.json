@@ -47,6 +47,16 @@
       "allSubscriptions": "Все подписки",
       "subscribed": "Вы подписаны",
       "subscribe": "Подписаться"
+    },
+    "vi-VN": {
+      "subscriptions": "Kênh đăng ký",
+      "unsubscribe": "Hủy đăng ký",
+      "allSubscriptions": "Tất cả kênh đăng ký",
+      "subscribed": "Đã đăng ký",
+      "subscribe": "Đăng ký"
+    },
+    "vi": {
+      "__same__": "vi-VN"
     }
   }
 }

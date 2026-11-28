@@ -1,7 +1,16 @@
+> [!NOTE]
+> **Bản Fork của [biplobsd/yst](https://github.com/biplobsd/yst)** — được duy trì tại [Mvt1927/yst](https://github.com/Mvt1927/yst) (từ phiên bản `v1.9.1`).
+>
+> **Các cải tiến trong bản fork này:**
+> - Hỗ trợ đầy đủ giao diện YouTube **Tiếng Việt (`vi-VN` / `vi`)** ở chế độ XPath (thu thập kênh, đăng ký, hủy đăng ký, bao gồm cả 2 kiểu bỏ dấu `Hủy đăng ký` / `Huỷ đăng ký`).
+> - Sửa lỗi xử lý **tên kênh (handle) tiếng Việt có dấu / bị mã hóa URL** (ví dụ `@g%e1%ba%a5ub%e1%bb%b1areviews` → `@gấubựareviews`, hoặc handle có chữ hoa có dấu như `@ĐứcReview`).
+> - Giữ nguyên cấu hình ngôn ngữ tiếng Việt khi tự động cập nhật XPath từ xa.
+> - Hỗ trợ import file **Google Takeout** xuất bằng tiếng Việt.
+
 > [!CAUTION]
 > Due to rapid or unexpected changes in the YouTube website, the YST extension may stop working after these changes. To ensure continued functionality, please use the API mode as a reliable method. [Read API mode docs](https://github.com/biplobsd/yst?tab=readme-ov-file#using-api-mode) or follow [Screen Recording Instructions](https://github.com/biplobsd/yst?tab=readme-ov-file#screen-recording-instructions)
 
-# Youtube Subscriptions Transfer
+# Youtube Subscriptions Transfer (Vietnamese Fork)
 
 | Chrome Web Store                                                                                                                                                                                                                     | Edge Add-ons                                                                                                                                                                                                  | Opera Add-ons                                                                                                                                                                                                                                                                      | Firefox Add-ons                                                                                                                                                                                                                                                  |
 |--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -9,7 +18,7 @@
 
 YouTube Subscriptions Transfer is a browser extension that allows you to transfer or move subscriptions from one account to another using XPath or API. The extension collects a list of channels and enables you to subscribe or unsubscribe to each channel. It interacts with the DOM using xpath and YouTube Data API v3.
 
-**_`Note: When using XPath mode, YST only works when the YouTube webpage language is set to English (US).`_**
+**_`Note: When using XPath mode, this fork supports English (en, en-IN, en-GB), Vietnamese (vi-VN, vi), French (fr-FR, fr-CA), and Russian (ru-RU).`_**
 
 **_`Issue: On Mac, popup close when changing webpage. Quick solution: Opening with inspect window when popup open and stay open inspect window.`_** <br>
 Read more: [#4](https://github.com/biplobsd/yst/issues/4)

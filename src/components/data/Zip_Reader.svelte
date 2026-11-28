@@ -82,7 +82,15 @@
     const toastID = toast.loading("Importing zip file...");
     const zip = await ZipReader.init(new PassthroughBlobProvider(file));
     toast.loading("Finding subscriptions.csv file...", { id: toastID });
-    const zipEntry = zip.files.find((x) => x.path === subCsvPath);
+    const zipEntry =
+      zip.files.find((x) => x.path === subCsvPath) ??
+      zip.files.find((x) => {
+        const lower = x.path.toLowerCase();
+        return (
+          lower.endsWith(".csv") &&
+          (lower.includes("subscriptions") || lower.includes("đăng ký"))
+        );
+      });
     if (zipEntry) {
       toast.loading("Extracting subscriptions.csv", { id: toastID });
       const subscriptCSVFile = await zip.extract(zipEntry);

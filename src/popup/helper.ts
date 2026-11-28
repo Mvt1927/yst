@@ -1,7 +1,11 @@
 import { XPATH_URL } from "src/utils/constants";
 import { addDate } from "src/utils/helper";
 import { xpathsWritable } from "src/utils/storage";
-import { type XPathModel, XPathModelSchema } from "src/utils/xpaths";
+import {
+  type XPathModel,
+  XPathModelSchema,
+  xpathValues as defaultXpathValues,
+} from "src/utils/xpaths";
 
 export async function fetchXPathUpdate(): Promise<XPathModel | undefined> {
   try {
@@ -9,7 +13,13 @@ export async function fetchXPathUpdate(): Promise<XPathModel | undefined> {
 
     const xPathValueValidated = await XPathModelSchema.parseAsync(resJson);
 
-    const xpathValues = addDate(xPathValueValidated);
+    const xpathValues = addDate({
+      ...xPathValueValidated,
+      SUPPORTED_LANGS: {
+        ...defaultXpathValues.SUPPORTED_LANGS,
+        ...xPathValueValidated.SUPPORTED_LANGS,
+      },
+    });
 
     xpathsWritable.update((current) => {
       return { ...current, ...xpathValues };
