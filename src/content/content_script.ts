@@ -3,4 +3,11 @@ import { runtime } from "src/utils/communication";
 
 runtime.fromMsg = "content";
 runtime.addListener(parseData);
-readySignalSend();
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => {
+    readySignalSend();
+  });
+} else {
+  readySignalSend();
+}

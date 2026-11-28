@@ -40,6 +40,12 @@
   let successCount = $state(0);
   let actionName = $state("");
   let tabChangeToastId: string | number = -1;
+  let debugLogs: string[] = $state([]);
+
+  function appendLog(line: string) {
+    const time = new Date().toLocaleTimeString("vi-VN", { hour12: false });
+    debugLogs = [...debugLogs.slice(-99), `[${time}] ${line}`];
+  }
 
   async function stopFun() {
     isStop = true;
@@ -238,8 +244,10 @@
           lastStatusData.status.code ===
             (mode ? "subscribeSuccessful" : "unsubscribeSuccessful")
         ) {
-          const sCList = channelPathsText.split(", ");
-          sCList.splice(0, 1);
+          const sCList = channelPathsText
+            .split(",")
+            .map((v) => v.trim())
+            .filter((v) => v.length > 0 && normalizeChannelID(v) !== currentChannelID);
 
           const l = channelsIdsParse(sCList);
           const parsedChannelIDs = await channelIDsSchema.parseAsync(l);
@@ -284,12 +292,19 @@
       return;
     }
 
+    if (status.code === "debugLog") {
+      appendLog(status.msg);
+      return;
+    }
+
     if (status.code !== "tabChanged") {
       setStatus("...");
 
       log.info(status);
 
-      setStatus("msg" in status ? status.msg : status.code);
+      const statusText = "msg" in status ? status.msg : status.code;
+      setStatus(statusText);
+      appendLog(`[${status.code}] ${statusText}`);
     }
 
     lastStatusData = { status, to };
@@ -672,6 +687,39 @@
         onclick={() => subUnSub(false)}
         >{$_("unsubscribe")}
       </button>
+    </div>
+    <div
+      class="collapse collapse-arrow border border-base-300 bg-base-100 rounded-box w-full min-w-0"
+    >
+      <input id="debug-log-collapse" name="debug-log-collapse" type="checkbox" class="peer !min-h-8" />
+      <div
+        class="!min-h-8 !py-0 after:!top-4 gap-1 flex items-center collapse-title text-xs font-mono"
+      >
+        Log ({debugLogs.length})
+      </div>
+      <div class="collapse-content space-y-1.5 min-w-0">
+        <div class="flex justify-end gap-1">
+          <button
+            type="button"
+            class="btn btn-xs"
+            onclick={() => {
+              if (debugLogs.length === 0) {
+                toast.error("Log trống");
+              } else if (copy(debugLogs.join("\n"))) {
+                toast.success($_("copiedToast"));
+              }
+            }}>Copy</button
+          >
+          <button
+            type="button"
+            class="btn btn-xs btn-ghost"
+            onclick={() => (debugLogs = [])}>Clear</button
+          >
+        </div>
+        <pre
+          class="bg-base-200 p-2 rounded text-[10px] leading-snug max-h-40 overflow-auto whitespace-pre-wrap break-all font-mono scrollbar-style"
+        >{debugLogs.length > 0 ? debugLogs.join("\n") : "..."}</pre>
+      </div>
     </div>
   </div>
 {:else}

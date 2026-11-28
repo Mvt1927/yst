@@ -13,7 +13,8 @@ export const StatusCodeSchema = z.enum([
   "getAuthToken",
   "langError",
   "tabChanged",
-  "windowClose"
+  "windowClose",
+  "debugLog"
 ]);
 
 export const StatusSchema = z.object({
