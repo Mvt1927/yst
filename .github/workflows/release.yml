@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: 📚 Git Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: 🍞 Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -80,7 +82,48 @@ jobs:
           name: ${{ env.output_name }}
           path: ./dist/**
 
+      - name: 📝 Generate Changelog from Commits
+        run: |
+          CURRENT_TAG="${{ github.ref_name }}"
+          PREV_TAG=$(git describe --tags --abbrev=0 "${CURRENT_TAG}^" 2>/dev/null || echo "")
+
+          {
+            echo "## Changelog (${CURRENT_TAG})"
+            echo ""
+            if [[ -n "$PREV_TAG" ]]; then
+              RANGE="${PREV_TAG}..${CURRENT_TAG}"
+            else
+              RANGE="${CURRENT_TAG}"
+            fi
+
+            FEATS=$(git log "$RANGE" --pretty=format:"- %s (%h)" --grep="^feat" || true)
+            FIXES=$(git log "$RANGE" --pretty=format:"- %s (%h)" --grep="^fix" || true)
+            OTHERS=$(git log "$RANGE" --pretty=format:"- %s (%h)" --invert-grep --grep="^feat" --grep="^fix" || true)
+
+            if [[ -n "$FEATS" ]]; then
+              echo "### ✨ Tính năng mới (Features)"
+              echo "$FEATS"
+              echo ""
+            fi
+            if [[ -n "$FIXES" ]]; then
+              echo "### 🐛 Sửa lỗi (Bug Fixes)"
+              echo "$FIXES"
+              echo ""
+            fi
+            if [[ -n "$OTHERS" ]]; then
+              echo "### 🔧 Thay đổi khác (Other Changes)"
+              echo "$OTHERS"
+              echo ""
+            fi
+
+            if [[ -n "$PREV_TAG" ]]; then
+              echo "**Full Changelog**: https://github.com/${{ github.repository }}/compare/${PREV_TAG}...${CURRENT_TAG}"
+            fi
+          } > release_notes.md
+        shell: bash
+
       - name: 🚀 Upload to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          body_path: release_notes.md
           files: release_files/${{ env.output_name }}.zip
