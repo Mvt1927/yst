@@ -1,8 +1,9 @@
 <script lang="ts">
+  import { _ } from "svelte-i18n";
   import icon48 from "src/assets/icons/icon128.png";
   import ThemeSwitch from "./Theme_Switch.svelte";
   import { blur } from "svelte/transition";
-  import { workingModeWritable } from "src/utils/storage";
+  import { uiLangWritable, workingModeWritable } from "src/utils/storage";
   import ExternalLinkIcon from "./icons/ExternalLink.svelte";
   import { toast } from "svelte-sonner";
   import { onMount } from "svelte";
@@ -20,9 +21,7 @@
   <div class="flex justify-center items-center gap-1">
     <div class="w-12 h-full flex justify-center items-center flex-col">
       <img src={icon48} alt="Logo" class="mx-auto" />
-      <abbr
-        title={`Working mode. Learn more by pressing the "Learn more" button below.`}
-      >
+      <abbr title={$_("workingModeTitle")}>
         {#key $workingModeWritable}
           <div
             in:blur
@@ -38,9 +37,16 @@
   <div class="flex flex-col items-center">
     <span class="text-xs">{version}</span>
     <div class="flex items-center">
+      <button
+        class="btn btn-xs btn-ghost px-1 font-mono text-[10px]"
+        title={$_("uiLanguage")}
+        onclick={() => uiLangWritable.set($uiLangWritable === "vi" ? "en" : "vi")}
+      >
+        {$uiLangWritable.toUpperCase()}
+      </button>
       <ThemeSwitch />
       {#if !isSideBarOpen}
-        <abbr title="Open in side panel/bar" class="tooltip tooltip-bottom">
+        <abbr title={$_("openSidePanel")} class="tooltip tooltip-bottom">
           <button
             class="btn btn-xs btn-ghost btn-circle"
             onclick={async () => {
@@ -53,7 +59,7 @@
                 });
 
                 if (!tab || !tab.id) {
-                  toast.error("No active tab found to open the side panel.");
+                  toast.error($_("noActiveTab"));
                   return;
                 }
 

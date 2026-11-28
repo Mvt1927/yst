@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { _ } from "svelte-i18n";
   import CoffeeIcon from "./icons/Coffee_Icon.svelte";
   import { themeModeWritable } from "src/utils/storage";
   import GithubMark from "src/assets/icons/github-mark.png";
@@ -15,26 +16,26 @@
       target="_blank"
       rel="noreferrer"
       href={docs.README}
-      title="Click to open documentation page"
+      title={$_("openDocsTitle")}
     >
       <img
         class="w-4 h-4"
         src={$themeModeWritable === "light" ? GithubMark : GithubMarkWhite}
         alt="Github logo"
       />
-      Learn more
+      {$_("learnMore")}
     </a>
   </ExternalLink>
   <ExternalLink>
     <a
-      title="Buy me a coffee to support this extension"
+      title={$_("buyCoffeeTitle")}
       class="btn btn-xs normal-case"
       target="_blank"
       rel="noreferrer"
       href={BMC_LINK}
     >
       <CoffeeIcon />
-      Buy me a coffee</a
+      {$_("buyCoffee")}</a
     >
   </ExternalLink>
 </div>

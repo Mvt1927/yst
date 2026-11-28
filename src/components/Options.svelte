@@ -1,5 +1,6 @@
 <script lang="ts">
   import "src/options/styles.css";
+  import "src/utils/i18n";
   import Footer from "./Footer.svelte";
   import Header from "./Header.svelte";
   import Main from "./Main.svelte";

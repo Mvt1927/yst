@@ -1,6 +1,13 @@
 import { createWritable } from "./core";
 import { STORAGE_KEYS } from "./schema";
 import { SETTINGS_DEFAULT as ud } from "src/utils/default";
+import { locale } from "./i18n";
+
+// UI Language (synced with svelte-i18n locale)
+export const uiLangWritable = createWritable(STORAGE_KEYS.uiLang, ud.uiLang);
+uiLangWritable.subscribe((lang) => {
+  locale.set(lang);
+});
 
 // Channel IDs
 export const channelIDsWritable = createWritable(

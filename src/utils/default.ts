@@ -1,9 +1,11 @@
 import type { Settings } from "./schema";
 import xpathJson from "../../data/xpaths/v1.9.json";
 import { IS_REMOTE_DISABLED } from "./constants";
+import { detectDefaultUILang } from "./i18n";
 
 export const SETTINGS_DEFAULT: Settings = {
   themeMode: "dark",
+  uiLang: detectDefaultUILang(),
   channelIDs: [],
   XPaths: { ...xpathJson, REMOTE_DISABLE: IS_REMOTE_DISABLED },
   workingMode: "xpath",

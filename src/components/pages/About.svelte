@@ -1,4 +1,5 @@
 <script>
+  import { _ } from "svelte-i18n";
   import packageJson from "../../../package.json" with { type: "json" };
   import { REPO_URL } from "src/utils/constants";
   import SliderTips from "../tips/Slider_Tips.svelte";
@@ -13,9 +14,10 @@
 </script>
 
 <div class="text-xs">
-  <div><span class="font-bold">App name :</span> {name}</div>
+  <div><span class="font-bold">{$_("appName")}:</span> {name}</div>
   <div><span class="font-bold">ID:</span> {extensionID}</div>
-  <div><span class="font-bold">Version:</span> v{version}</div>
+  <div><span class="font-bold">{$_("version")}:</span> v{version}</div>
+  <div class="text-success font-semibold my-0.5">{$_("forkNote")}</div>
   <div>
     <span class="font-bold">Email:</span>
     <a
@@ -26,13 +28,13 @@
     >
   </div>
   <div>
-    <span class="font-bold">Source code:</span>
+    <span class="font-bold">{$_("sourceCode")}:</span>
     <a class="link link-hover" href={`https://${REPO_URL}`} rel="noreferrer" target="_blank"
     >{REPO_URL}</a
     >
   </div>
   <div>
-    <span class="font-bold">Blogs :</span>
+    <span class="font-bold">Blogs:</span>
     <a
       class="link link-hover"
       href="https://biplobsd.github.io"
@@ -41,7 +43,7 @@
     >
   </div>
   <div>
-    <span class="font-bold">Developer name :</span>
+    <span class="font-bold">{$_("originalAuthor")}:</span>
     <a
       class="link link-hover"
       href="https://github.com/biplobsd"

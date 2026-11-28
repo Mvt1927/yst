@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { _ } from "svelte-i18n";
   import { onMount } from "svelte";
   import { slide } from "svelte/transition";
   import { fetchXPathUpdate } from "src/popup/helper";
@@ -28,6 +29,6 @@
     class="h-fit py-1 w-full flex justify-center items-center gap-1"
   >
     <span class="loading loading-ring h-full"></span>
-    <span class="animate-pulse">Updating xpath</span>
+    <span class="animate-pulse">{$_("updatingXpath")}</span>
   </div>
 {/if}

@@ -19,9 +19,9 @@ const isChrome = browserName === "chrome";
 
 export default defineManifest({
   manifest_version: 3,
-  name: "SubTransfer for YouTube (VN)",
-  description:
-    "Transfer YouTube subscriptions between accounts with full Vietnamese & Unicode handle support",
+  default_locale: "en",
+  name: "__MSG_extName__",
+  description: "__MSG_extDescription__",
   version: `${major}.${minor}.${patch}`,
   homepage_url: "https://github.com/Mvt1927/yst",
   icons: {

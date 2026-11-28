@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { _ } from "svelte-i18n";
   import DocsLink from "../../Docs_Link.svelte";
   import { docs } from "src/utils/docs";
   import { apiReqDelayWritable, workingModeWritable } from "src/utils/storage";
@@ -8,7 +9,7 @@
 <div class="form-control w-full max-w-xs !my-0">
   <label class="label">
     <p class="flex items-center gap-1">
-      <span class="text-sm">API delay per request</span>
+      <span class="text-sm">{$_("apiDelayLabel")}</span>
       <DocsLink href={docs.apiDelay} />
     </p>
     <input

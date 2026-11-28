@@ -26,14 +26,12 @@ function updateManifest() {
     const manifest = JSON.parse(manifestData);
 
     if (browserName === "firefox") {
-      const geckoId =
-        typeof packageJson.author === "object" && packageJson.author !== null
-          ? packageJson.author.email
-          : packageJson.author;
+      const geckoId = "subtransfer-vn@mvt1927.github.io";
 
       manifest.browser_specific_settings = {
         gecko: {
           id: geckoId,
+          strict_min_version: "109.0",
         },
       };
 
@@ -48,7 +46,7 @@ function updateManifest() {
           "48": "src/assets/icons/icon48.png",
           "128": "src/assets/icons/icon128.png",
         },
-        default_title: "Youtube Subscriptions Transfer",
+        default_title: "__MSG_extName__",
         default_panel: "src/sidebar/sidebar.html",
         open_at_install: false
       }

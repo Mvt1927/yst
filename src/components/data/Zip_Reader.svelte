@@ -1,5 +1,6 @@
 <script lang="ts">
 
+  import { _ } from "svelte-i18n";
   import { PassthroughBlobProvider, ZipReader } from "async-zip-reader";
   import axios, { AxiosError } from "axios";
   import { csv_async_iter } from "csv-iter-parse";
@@ -147,7 +148,7 @@
 
 <div class="space-y-2 my-2 form-control">
   <div class="font-bold flex items-center gap-1 text-sm">
-    Takeout import <DocsLink href={docs.googleTakeout} />
+    {$_("takeoutImport")} <DocsLink href={docs.googleTakeout} />
   </div>
   <div class="relative w-full h-full">
     {#if isLoading}
@@ -163,7 +164,7 @@
         class="flex flex-col h-12 items-center justify-center w-full border-2 border-base-300 border-dashed rounded-lg cursor-pointer bg-base-content/30 hover:bg-base-content/40"
       >
         <p class="text-sm">
-          <span class="font-semibold">Click to choose zip file</span>
+          <span class="font-semibold">{$_("clickChooseZip")}</span>
         </p>
         <input
           id="dropzone-file"

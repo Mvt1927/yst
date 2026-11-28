@@ -1,4 +1,5 @@
 <script>
+  import { _ } from "svelte-i18n";
   import { docs } from "src/utils/docs";
   import { apiKeyWritable, clientIDWritable } from "src/utils/storage";
   import { toast } from "svelte-sonner";
@@ -6,9 +7,9 @@
 </script>
 
 <div
-  class="capitalize font-bold tracking-wider !mt-0 flex items-center gap-1 text-sm"
+  class="font-bold tracking-wider !mt-0 flex items-center gap-1 text-sm"
 >
-  Google API console keys <DocsLink href={docs.apiConsoleKey} />
+  {$_("apiKeysTitle")} <DocsLink href={docs.apiConsoleKey} />
 </div>
 
 <label class="form-control w-full !my-0">
@@ -16,10 +17,10 @@
     <span class="label-text">Client ID</span>
   </div>
   <input
-    onchange={() => toast.success("Client ID saved!")}
+    onchange={() => toast.success($_("clientIdSaved"))}
     bind:value={$clientIDWritable}
     type="text"
-    placeholder="Your Google project OAuth2 client ID"
+    placeholder={$_("clientIdPlaceholder")}
     class="input input-bordered w-full input-xs"
   />
 </label>
@@ -28,10 +29,10 @@
     <span class="label-text">API key</span>
   </div>
   <input
-    onchange={() => toast.success("API key saved!")}
+    onchange={() => toast.success($_("apiKeySaved"))}
     bind:value={$apiKeyWritable}
     type="text"
-    placeholder="Your Google project API key"
+    placeholder={$_("apiKeyPlaceholder")}
     class="input input-bordered w-full input-xs"
   />
 </label>

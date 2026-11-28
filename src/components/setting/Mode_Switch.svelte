@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { _ } from "svelte-i18n";
   import { docs } from "src/utils/docs";
   import DocsLink from "../Docs_Link.svelte";
   import { workingModeWritable, xpathsWritable } from "src/utils/storage";
@@ -7,9 +8,9 @@
 </script>
 
 <div
-  class="capitalize font-bold tracking-wider !mt-0 flex items-center gap-1 text-sm"
+  class="font-bold tracking-wider !mt-0 flex items-center gap-1 text-sm"
 >
-  Select Mode
+  {$_("selectMode")}
   <DocsLink href={docs.selectMode} />
 </div>
 <div class="form-control !py-1 !my-0 hover:bg-base-200 rounded-md">
@@ -17,7 +18,7 @@
          title={
         $xpathsWritable.XPATH_ENABLE
               ? undefined
-              : "This feature is currently being maintained."}>
+              : $_("featureMaintained")}>
     <span class="label-text">XPath</span>
     <input
       type="radio"
@@ -35,8 +36,8 @@
   <label class="label !py-0 !my-0 cursor-pointer"
          title={
           isFirefox
-           ? "This feature is not in Firefox. Available in Chrome/Edge/Opera browser"
-           : $xpathsWritable.API_ENABLE ? undefined : "This feature is currently being maintained."}>
+           ? $_("firefoxNoApi")
+           : $xpathsWritable.API_ENABLE ? undefined : $_("featureMaintained")}>
     <span class="label-text">API</span>
     <input
       type="radio"

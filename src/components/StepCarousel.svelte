@@ -1,18 +1,17 @@
 <script lang="ts">
+  import { _ } from "svelte-i18n";
   import { onMount, onDestroy } from "svelte";
   import { blur } from "svelte/transition";
 
   let {
-    steps = [
-      "This page is not the YouTube subscriptions page",
-      "Click the button above to open it in a new tab",
-      "Then reopen this extension for options",
-    ],
+    steps,
     stepDuration = 3000,
   }: {
     steps?: string[];
     stepDuration?: number;
   } = $props();
+
+  let activeSteps = $derived(steps ?? [$_("step1"), $_("step2"), $_("step3")]);
 
   let currentStep = $state(0);
   let stepInterval: ReturnType<typeof setInterval> | null = null;
@@ -22,7 +21,7 @@
     if (stepInterval) clearInterval(stepInterval);
     stepInterval = setInterval(() => {
       if (!isPaused) {
-        currentStep = (currentStep + 1) % steps.length;
+        currentStep = (currentStep + 1) % activeSteps.length;
       }
     }, stepDuration);
   }
@@ -63,7 +62,7 @@
     onmouseenter={handleMouseEnter}
     onmouseleave={handleMouseLeave}
   >
-    {#each steps as _, index}
+    {#each activeSteps as _, index}
       <button
         class="relative w-12 h-12 flex items-center justify-center cursor-pointer hover:scale-110 transition-transform duration-300"
         onclick={() => handleStepClick(index)}
@@ -122,7 +121,7 @@
         class="text-xs text-base-content/80 text-center absolute w-full"
         in:blur={{ duration: 300 }}
       >
-        {steps[currentStep]}
+        {activeSteps[currentStep]}
       </p>
     {/key}
   </div>

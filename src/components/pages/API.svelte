@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { _ } from "svelte-i18n";
   import { onDestroy, onMount } from "svelte";
   import { delay } from "src/utils/helper";
   import { runtime, type RuntimeMessage } from "src/utils/communication";
@@ -517,7 +518,7 @@
   {#if !isExtensionOptionPage}
     <div class="flex justify-center">
       <a
-        title="Click to open API mode in a new tab"
+        title={$_("openApiNewTabTitle")}
         class="btn btn-info"
         target="_blank"
         rel="noreferrer"
@@ -525,7 +526,7 @@
         onclick={()=>window.close()}
       >
         <ExternalLinkIcon />
-        Open in new tab</a
+        {$_("openInNewTab")}</a
       >
     </div>
   {/if}
@@ -537,12 +538,12 @@
       class="font-bold flex items-center justify-between w-full h-6 mb-[2px]"
     >
       <div class="flex items-start gap-1 h-full">
-        Status
+        {$_("status")}
         {#if isRunning || !isReady || isSubRunning}
           <div
             transition:blur
             class="tooltip tooltip-info"
-            data-tip={isStop ? "Please wait..." : "Click to Stop now"}
+            data-tip={isStop ? $_("pleaseWait") : $_("clickToStop")}
           >
             <button
               disabled={isStop}
@@ -552,9 +553,9 @@
               <span class="loading loading-infinity"></span>
               <span class="animate-pulse">
                 {#if isStop}
-                  <div transition:slide>Wait</div>
+                  <div transition:slide>{$_("wait")}</div>
                 {:else}
-                  <div transition:slide>Stop</div>
+                  <div transition:slide>{$_("stop")}</div>
                 {/if}
               </span>
             </button>
@@ -567,13 +568,13 @@
           class="text-base-content/70 font-normal flex gap-1"
         >
           <div class="flex gap-1 h-full">
-            Failed :
+            {$_("failed")}:
             {#key failedCount}
               <div in:blur class="text-error/80">{failedCount}</div>
             {/key}
           </div>
           <div class="flex gap-1 h-full">
-            Success :
+            {$_("success")}:
             {#key successCount}
               <div in:blur class="text-success/80">
                 {successCount}
@@ -593,21 +594,21 @@
         </div>
       {:else if !isReady && !isSubRunning}
         <div transition:slide class="animate-bounce">
-          Waiting for the background scripts ready signal ...
+          {$_("waitingBackgroundScript")}
         </div>
       {/if}
     </div>
   </div>
   <div class="w-[17rem] space-y-2">
-    <div class="capitalize flex justify-between">
-      <div class="font-bold">Actions</div>
+    <div class="flex justify-between">
+      <div class="font-bold">{$_("actions")}</div>
       {#if actionName !== ""}
         <div
           transition:blur
           class="font-normal text-base-content/70 flex gap-1"
         >
           {#if !(isRunning || !isReady || isSubRunning)}
-            <span transition:blur>Last run:</span>
+            <span transition:blur>{$_("lastRun")}</span>
           {/if}
           <Timer bind:isRunning={isSubRunning} />
           <div>{actionName}</div>
@@ -620,7 +621,7 @@
         isSubRunning ||
         isRunning}
       class="collect-channel-btn"
-      onclick={collectSubs}>Collect channel
+      onclick={collectSubs}>{$_("collectChannel")}
     </button
     >
     <button
@@ -630,7 +631,7 @@
         !isReady ||
         isRunning}
       class="subscribe-btn"
-      onclick={() => subUnSub(true)}>Subscribe
+      onclick={() => subUnSub(true)}>{$_("subscribe")}
     </button
     >
     <button
@@ -640,7 +641,7 @@
         !isReady ||
         isRunning}
       class="unsubscribe-btn"
-      onclick={() => subUnSub(false)}>Unsubscribe
+      onclick={() => subUnSub(false)}>{$_("unsubscribe")}
     </button
     >
   </div>

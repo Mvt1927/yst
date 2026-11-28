@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { _ } from "svelte-i18n";
   import { onDestroy, onMount } from "svelte";
   import { delay, isRightSite, normalizeChannelID } from "src/utils/helper";
   import { runtime, type RuntimeMessage } from "src/utils/communication";
@@ -99,9 +100,7 @@
         );
 
         if (notFoundList.length === 0) {
-          setStatus(
-            "All those channels have already been subscribed to! There is no need to subscribe again.",
-          );
+          setStatus($_("allAlreadySubscribed"));
         }
       } else {
         notFoundList = currentSubs.filter((elem) =>
@@ -109,9 +108,7 @@
         );
 
         if (notFoundList.length === 0) {
-          setStatus(
-            "No channel match with your current subscriptions channel list! NO need to unsubscribe",
-          );
+          setStatus($_("noMatchToUnsubscribe"));
         }
       }
 
@@ -165,9 +162,9 @@
     reset();
 
     try {
-      setStatus("Getting current channels");
+      setStatus($_("gettingCurrentChannels"));
       await filterUnSubs(mode);
-      actionName = `${mode ? "" : "un"}subscribe`;
+      actionName = mode ? $_("subscribe") : $_("unsubscribe");
 
       if ($channelIDs.length === 0) {
         return;
@@ -180,7 +177,7 @@
       lastChannelIDsTotal = len;
       const copyList = [...$channelIDs];
 
-      setStatus(`Starting to ${un}subscribe to the channels`);
+      setStatus(mode ? $_("startingSubscribe") : $_("startingUnsubscribe"));
       for (let indexMain = 0; indexMain < len; indexMain++) {
         const rawChannelID = copyList[indexMain];
         if (!rawChannelID) continue;
@@ -325,10 +322,10 @@
         ready = true;
         return;
       case "channelIDs":
-        setStatus("Channel IDs collected. Now saving...");
+        setStatus($_("collectedSaving"));
         saveChannelsIds(status.channelIDs);
         isRunning = false;
-        setStatus("Channel IDs collected successfully.");
+        setStatus($_("collectedSuccess"));
         return;
       case "langError":
         await stopFun();
@@ -341,10 +338,7 @@
         isRightSiteNow = await isRightSite();
         if (!isRightSiteNow) {
           await stopFun();
-          setStatus(
-            "Please refresh the page or open a YouTube page to use this extension.",
-            true,
-          );
+          setStatus($_("refreshOrOpenYoutube"), true);
         }
         return;
       case "windowClose":
@@ -495,7 +489,7 @@
 {#if isRightSiteNow}
   <div class="space-y-2 relative">
     <div class="font-bold flex gap-1 items-center text-sm">
-      Data
+      {$_("data")}
       <DocsLink href={docs.dataSection} />
     </div>
     <div
@@ -505,7 +499,7 @@
       <div
         class="!min-h-8 !py-0 after:!top-4 gap-1 flex items-center collapse-title text-sm tracking-wider font-sans"
       >
-        Subscriptions:
+        {$_("subscriptions")}:
         {#key channelPathsCount}
           <span in:blur>{channelPathsCount}</span>
         {/key}
@@ -513,37 +507,32 @@
       <div class="collapse-content">
         <span class="text-xs space-y-2">
           <p>
-            Enter only channel IDs. Channel IDs start with the <span
-              class="font-bold">@</span
-            >
-            symbol.
+            {$_("enterOnlyChannelIds")} <span class="font-bold">@</span>.
           </p>
           <div class="flex justify-between items-center pb-1">
             <p>
-              Example:
+              {$_("example")}
               <span class="font-bold">@youtube</span>,
               <span class="font-bold">@google</span>
             </p>
             <span
               class="tooltip tooltip-left"
-              data-tip="Copy channel IDs to clipboard"
+              data-tip={$_("copyTooltip")}
             >
               <button
                 class="btn btn-xs"
                 onclick={() => {
-                  const toastID = toast.loading(
-                    "Copying channels IDs to clipboard...",
-                  );
+                  const toastID = toast.loading($_("copyingToast"));
                   if (channelPathsText === "") {
-                    toast.error("Empty channel IDs list", {
+                    toast.error($_("emptyListToast"), {
                       id: toastID,
                     });
                   } else if (copy(channelPathsText)) {
-                    toast.success("Copied!", {
+                    toast.success($_("copiedToast"), {
                       id: toastID,
                     });
                   } else {
-                    toast.error("Failed copy to clipboard!", {
+                    toast.error($_("copyFailedToast"), {
                       id: toastID,
                     });
                   }
@@ -567,11 +556,11 @@
           ></textarea>
           {#if saveError}
             <div class="alert alert-error shadow-lg mb-4">
-              <span>Make sure your input channels start with @</span>
+              <span>{$_("inputErrorAt")}</span>
             </div>
           {/if}
           <button disabled={!ready || isSubRunning} class="btn w-full"
-            >Save
+            >{$_("save")}
           </button>
         </form>
         <ZipReader {channelsIdsTakeoutSave} />
@@ -583,12 +572,12 @@
         class="font-bold flex items-center justify-between w-full h-6 mb-[2px]"
       >
         <div class="flex items-start gap-1 h-full text-sm">
-          Status
+          {$_("status")}
           {#if isRunning || !ready || isSubRunning}
             <div
               transition:blur
               class="tooltip tooltip-info"
-              data-tip={isStop ? "Please wait..." : "Click to Stop now"}
+              data-tip={isStop ? $_("pleaseWait") : $_("clickToStop")}
             >
               <button
                 disabled={isStop}
@@ -598,9 +587,9 @@
                 <span class="loading loading-infinity"></span>
                 <span class="animate-pulse label-text">
                   {#if isStop}
-                    <div transition:slide>Wait</div>
+                    <div transition:slide>{$_("wait")}</div>
                   {:else}
-                    <div transition:slide>Stop</div>
+                    <div transition:slide>{$_("stop")}</div>
                   {/if}
                 </span>
               </button>
@@ -613,13 +602,13 @@
             class="text-base-content/70 font-normal flex gap-1 text-[10px]"
           >
             <div class="flex gap-1 h-full">
-              Failed :
+              {$_("failed")}:
               {#key failedCount}
                 <div in:blur class="text-error/80">{failedCount}</div>
               {/key}
             </div>
             <div class="flex gap-1 h-full">
-              Success :
+              {$_("success")}:
               {#key successCount}
                 <div in:blur class="text-success/80">
                   {successCount}
@@ -639,15 +628,15 @@
           </div>
         {:else if !ready && !isSubRunning}
           <div transition:slide class="animate-bounce">
-            Waiting for the content scripts ready signal ...
+            {$_("waitingContentScript")}
           </div>
         {/if}
       </div>
     </div>
     <div class="w-[17rem] space-y-2">
-      <div class="capitalize flex justify-between">
+      <div class="flex justify-between">
         <div class="font-bold flex items-center gap-1 text-sm">
-          Actions
+          {$_("actions")}
           <DocsLink href={docs.action} />
         </div>
         {#if actionName !== ""}
@@ -656,7 +645,7 @@
             class="font-normal text-base-content/70 flex gap-1 text-[10px]"
           >
             {#if !(isRunning || !ready || isSubRunning)}
-              <span transition:blur>Last run:</span>
+              <span transition:blur>{$_("lastRun")}</span>
             {/if}
             <Timer bind:isRunning={isSubRunning} />
             <div>{actionName}</div>
@@ -667,19 +656,19 @@
         disabled={!isRightSiteNow || !ready || isSubRunning || isRunning}
         class="collect-channel-btn"
         onclick={collectSubs}
-        >Collect channel
+        >{$_("collectChannel")}
       </button>
       <button
         disabled={!channelPathsCount || isSubRunning || !ready || isRunning}
         class="subscribe-btn"
         onclick={() => subUnSub(true)}
-        >Subscribe
+        >{$_("subscribe")}
       </button>
       <button
         disabled={!channelPathsCount || isSubRunning || !ready || isRunning}
         class="unsubscribe-btn"
         onclick={() => subUnSub(false)}
-        >Unsubscribe
+        >{$_("unsubscribe")}
       </button>
     </div>
   </div>
@@ -688,7 +677,7 @@
     class="text-justify space-y-5 justify-center flex flex-col items-center w-full h-[13rem]"
   >
     <a
-      title="Click to open YouTube.com in a new tab"
+      title={$_("openYoutubeTitle")}
       class="btn btn-success"
       target="_blank"
       rel="noreferrer"
@@ -700,7 +689,7 @@
       }}
     >
       <ExternalLinkIcon />
-      Open Subscriptions</a
+      {$_("openSubscriptions")}</a
     >
     <StepCarousel />
   </div>

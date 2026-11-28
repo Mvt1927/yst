@@ -2,6 +2,7 @@ import { z } from "zod";
 import { XPathModelSchema } from "./xpaths";
 
 export const themeMode = z.enum(["dark", "light"]);
+export const uiLangSchema = z.enum(["vi", "en"]);
 export const channelIDsSchema = z.string().array().default([]);
 
 export const UserSchema = z.object({
@@ -58,6 +59,7 @@ export const SubscriptionsListSchema = z
 
 export const SettingsSchema = z.object({
   themeMode,
+  uiLang: uiLangSchema.default("vi"),
   channelIDs: channelIDsSchema,
   XPaths: XPathModelSchema,
   workingMode: z.enum(["xpath", "api"]).default("xpath"),

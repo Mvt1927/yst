@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { _ } from "svelte-i18n";
   import { slide } from "svelte/transition";
   import { addDate, promisedParseJSON, promisedStringifyJSON } from "src/utils/helper";
   import log from "src/utils/logger";
@@ -78,7 +79,7 @@
   <ExternalLink>
     <div class="flex gap-1 items-center">
       <DocsLink href={docs.updateXPathValue} />
-      <span class="text-sm">Read docs about xpath</span>
+      <span class="text-sm">{$_("readXpathDocs")}</span>
     </div>
   </ExternalLink>
 </a>
@@ -92,10 +93,10 @@
       <RefreshCcwDotIcon class="h-4 w-4" />
       <div>
         {#if isErrorFetch}
-          <div transition:slide>Update failed</div>
+          <div transition:slide>{$_("updateFailed")}</div>
         {/if}
         {#if isErrorSave}
-          <div transition:slide>Invalid XPaths values</div>
+          <div transition:slide>{$_("invalidXpath")}</div>
         {/if}
       </div>
     </div>
@@ -115,7 +116,7 @@
       class="btn join-item"
     >
       <span class={isLoadingSave ? "loading loading-ring" : ""}></span>
-      Save</button
+      {$_("save")}</button
     >
     <button
       onclick={fetchXPathUpdateHandler}
@@ -123,7 +124,7 @@
       class="btn-success btn join-item"
     >
       <span class={isLoadingSave ? "loading loading-ring" : ""}></span>
-      Fetch Update</button
+      {$_("fetchUpdate")}</button
     >
   </div>
 </div>

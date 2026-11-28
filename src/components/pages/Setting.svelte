@@ -7,6 +7,7 @@
   import ModeSwitch from "../setting/Mode_Switch.svelte";
   import ChevronLeftIcon from "../icons/ChevronLeft.svelte";
   import AccessKeys from "../setting/Access_Keys.svelte";
+  import LangSwitch from "../setting/Lang_Switch.svelte";
 
   let selected: SettingSelected = $state("-1");
 </script>
@@ -22,6 +23,8 @@
       </div>
     </div>
   {:else}
+    <LangSwitch />
+    <div class="divider"></div>
     <SelectXpath bind:selected />
     <div class="divider"></div>
     <ModeSwitch />

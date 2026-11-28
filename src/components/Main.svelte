@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { _ } from "svelte-i18n";
   import Settings from "./pages/Setting.svelte";
   import Home from "./pages/Home.svelte";
   import About from "./pages/About.svelte";
@@ -18,18 +19,18 @@
     <button
       class="tab tab-lifted w-full flex-1 {tabName === 'Home' && 'tab-active'}"
       onclick={() => (tabName = "Home")}
-    >Home
+    >{$_("tabHome")}
     </button>
     <button
       class="tab tab-lifted w-full flex-1 {tabName === 'Settings' &&
         'tab-active'}"
       onclick={() => (tabName = "Settings")}
-    >Settings
+    >{$_("tabSettings")}
     </button>
     <button
       class="tab tab-lifted w-full flex-1 {tabName === 'About' && 'tab-active'}"
       onclick={() => (tabName = "About")}
-    >About
+    >{$_("tabAbout")}
     </button>
   </div>
   <div class="my-2 w-full relative">
