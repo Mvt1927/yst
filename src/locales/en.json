@@ -78,5 +78,11 @@
   "version": "Version",
   "sourceCode": "Source code",
   "originalAuthor": "Original author",
-  "forkNote": "Vietnamese Fork maintained by Mvt1927 (GPL-3.0)"
+  "forkNote": "Vietnamese Fork maintained by Mvt1927 (GPL-3.0)",
+  "readDocs": "Read docs",
+  "quickTutorial": "Quick tutorial, 60 seconds.",
+  "watchApiTutorial": "Watch tutorial on API mode",
+  "tipReview": "Give 5 star review & share your feedback.",
+  "tipCoffee": "Motivate me to keep this extension updated.",
+  "tipContribute": "Help translate or contribute to improve the extension."
 }

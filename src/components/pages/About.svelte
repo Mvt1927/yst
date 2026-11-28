@@ -61,7 +61,7 @@
   <div class="pb-2">
     <TutorialCard closingProgress={100} />
   </div>
-  <div class="w-64">
+  <div class="w-full">
     <SliderTips />
   </div>
 </div>

@@ -19,7 +19,7 @@
   rel="noreferrer"
   {href}
   {title}
-  class="mx-1 flex justify-center flex-row h-32 w-[16.3rem] btn gap-3 p-3 btn-info"
+  class="flex flex-col justify-center items-center h-28 w-full btn gap-2 p-3 btn-info text-xs leading-snug"
 >
   {@render children?.()}
   <div class="text-center space-y-2">

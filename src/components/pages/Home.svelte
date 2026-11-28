@@ -493,9 +493,9 @@
       <DocsLink href={docs.dataSection} />
     </div>
     <div
-      class="collapse collapse-arrow border border-base-300 bg-base-100 rounded-box"
+      class="collapse collapse-arrow border border-base-300 bg-base-100 rounded-box w-full min-w-0"
     >
-      <input type="checkbox" class="peer !min-h-8" />
+      <input id="data-collapse" name="data-collapse" type="checkbox" class="peer !min-h-8" />
       <div
         class="!min-h-8 !py-0 after:!top-4 gap-1 flex items-center collapse-title text-sm tracking-wider font-sans"
       >
@@ -504,7 +504,7 @@
           <span in:blur>{channelPathsCount}</span>
         {/key}
       </div>
-      <div class="collapse-content">
+      <div class="collapse-content min-w-0 overflow-x-hidden">
         <span class="text-xs space-y-2">
           <p>
             {$_("enterOnlyChannelIds")} <span class="font-bold">@</span>.
@@ -549,6 +549,8 @@
           }}
         >
           <textarea
+            id="channel-ids-input"
+            name="channel-ids"
             bind:value={channelPathsText}
             class="textarea textarea-accent w-full text-xs scrollbar-style"
             placeholder="@google, @youtube"
@@ -633,7 +635,7 @@
         {/if}
       </div>
     </div>
-    <div class="w-[17rem] space-y-2">
+    <div class="w-full space-y-2">
       <div class="flex justify-between">
         <div class="font-bold flex items-center gap-1 text-sm">
           {$_("actions")}

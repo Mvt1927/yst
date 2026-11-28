@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { _ } from "svelte-i18n";
   import emblaCarouselSvelte from "embla-carousel-svelte";
   import AutoScroll from "embla-carousel-autoplay";
   import Item from "./Item.svelte";
@@ -57,8 +58,8 @@
       <div class="embla__slide">
         <Item
           href={CHROME_WEB_STORE_REVIEW_LINK}
-          text="Give 5 star review & share your feedback."
-          title="Click to open Chrome Web Store page"
+          text={$_("tipReview")}
+          title={$_("tipReview")}
         >
           <div class="flex gap-2">
             <StarIcon class="h-5 w-5 animate-[bounce_1s_ease-in-out_infinite]" />
@@ -72,22 +73,22 @@
       <div class="embla__slide">
         <Item
           href={BMC_LINK}
-          text="Motivate me to keep this extension updated."
-          title="Click to open Buy Me a Coffee page"
+          text={$_("tipCoffee")}
+          title={$_("tipCoffee")}
         >
           <div class="animate-bounce">
-            <CoffeeIcon height="40px" width="40px" />
+            <CoffeeIcon height="36px" width="36px" />
           </div>
         </Item>
       </div>
       <div class="embla__slide">
         <Item
           href={"https://" + REPO_URL}
-          text="Help translate or contribute to improve the extension."
-          title="Click to contribute to the project"
+          text={$_("tipContribute")}
+          title={$_("tipContribute")}
         >
           <div class="animate-pulse">
-            <GitForkIcon class="h-10 w-10" />
+            <GitForkIcon class="h-9 w-9" />
           </div>
         </Item>
       </div>
@@ -98,6 +99,7 @@
     {#each scrollSnaps as _, index}
       <button
         class={`btn-xs btn btn-circle ${index === selectedIndex ? "btn-active" : "btn-ghost"}`}
+        aria-label={`Slide ${index + 1}`}
         on:click={() => scrollTo(index)}
       >
         <DotIcon />
@@ -109,14 +111,13 @@
 <style>
     .embla-wrapper {
         position: relative;
-        width: 18.3rem;
+        width: 100%;
         margin: 0 auto;
     }
 
     .embla {
         overflow: hidden;
         width: 100%;
-        padding: 0 0.5rem;
     }
 
     .embla__container {
@@ -126,6 +127,8 @@
     .embla__slide {
         flex: 0 0 100%;
         min-width: 0;
+        padding: 0 2px;
+        box-sizing: border-box;
         display: flex;
         justify-content: center;
         align-items: center;

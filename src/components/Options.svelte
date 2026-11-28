@@ -20,9 +20,9 @@
 <Update_XPath />
 <ExpiredAlert />
 <div
-  class="w-72 h-full mt-4 mx-3 px-1 items-center overflow-hidden justify-between flex flex-col gap-2 tracking-wider"
+  class="w-80 min-h-full py-3 px-3 items-center overflow-x-hidden justify-between flex flex-col gap-2 tracking-normal"
 >
-  <div>
+  <div class="w-full min-w-0">
     <Header />
     <Main />
   </div>

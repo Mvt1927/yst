@@ -78,5 +78,11 @@
   "version": "Phiên bản",
   "sourceCode": "Mã nguồn",
   "originalAuthor": "Tác giả gốc",
-  "forkNote": "Bản Fork hỗ trợ Tiếng Việt bởi Mvt1927 (GPL-3.0)"
+  "forkNote": "Bản Fork hỗ trợ Tiếng Việt bởi Mvt1927 (GPL-3.0)",
+  "readDocs": "Xem hướng dẫn",
+  "quickTutorial": "Hướng dẫn nhanh (60 giây)",
+  "watchApiTutorial": "Xem hướng dẫn chế độ API",
+  "tipReview": "Đánh giá 5 sao & chia sẻ cảm nhận của bạn.",
+  "tipCoffee": "Ủng hộ để tiếp thêm động lực cập nhật tiện ích.",
+  "tipContribute": "Đóng góp mã nguồn hoặc dịch thuật trên GitHub."
 }

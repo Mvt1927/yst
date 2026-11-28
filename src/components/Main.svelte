@@ -14,21 +14,20 @@
 
 </script>
 
-<main>
+<main class="w-full min-w-0">
   <div class="tabs tabs-lifted w-full flex items-stretch">
     <button
-      class="tab tab-lifted w-full flex-1 {tabName === 'Home' && 'tab-active'}"
+      class="tab tab-lifted flex-1 whitespace-nowrap px-2 text-xs font-medium {tabName === 'Home' ? 'tab-active' : ''}"
       onclick={() => (tabName = "Home")}
     >{$_("tabHome")}
     </button>
     <button
-      class="tab tab-lifted w-full flex-1 {tabName === 'Settings' &&
-        'tab-active'}"
+      class="tab tab-lifted flex-1 whitespace-nowrap px-2 text-xs font-medium {tabName === 'Settings' ? 'tab-active' : ''}"
       onclick={() => (tabName = "Settings")}
     >{$_("tabSettings")}
     </button>
     <button
-      class="tab tab-lifted w-full flex-1 {tabName === 'About' && 'tab-active'}"
+      class="tab tab-lifted flex-1 whitespace-nowrap px-2 text-xs font-medium {tabName === 'About' ? 'tab-active' : ''}"
       onclick={() => (tabName = "About")}
     >{$_("tabAbout")}
     </button>

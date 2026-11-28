@@ -599,7 +599,7 @@
       {/if}
     </div>
   </div>
-  <div class="w-[17rem] space-y-2">
+  <div class="w-full space-y-2">
     <div class="flex justify-between">
       <div class="font-bold">{$_("actions")}</div>
       {#if actionName !== ""}

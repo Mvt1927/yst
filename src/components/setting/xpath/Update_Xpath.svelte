@@ -9,7 +9,7 @@
   import { fetchXPathUpdate } from "src/background/helper";
   import { onMount } from "svelte";
   import RefreshCcwDotIcon from "../../icons/RefreshCcwDot.svelte";
-  import DocsLink from "../../Docs_Link.svelte";
+  import HelpCircleIcon from "../../icons/HelpCircle.svelte";
   import { docs } from "src/utils/docs";
   import ExternalLink from "../../External_Link.svelte";
 
@@ -75,10 +75,10 @@
   });
 </script>
 
-<a href={docs.updateXPathValue} target="_blank" class="my-2">
+<a href={docs.updateXPathValue} target="_blank" rel="noreferrer" class="my-2 block">
   <ExternalLink>
     <div class="flex gap-1 items-center">
-      <DocsLink href={docs.updateXPathValue} />
+      <HelpCircleIcon class="h-3.5 w-3.5" />
       <span class="text-sm">{$_("readXpathDocs")}</span>
     </div>
   </ExternalLink>

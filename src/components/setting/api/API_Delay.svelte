@@ -9,10 +9,12 @@
 <div class="form-control w-full max-w-xs !my-0">
   <label class="label">
     <p class="flex items-center gap-1">
-      <span class="text-sm">{$_("apiDelayLabel")}</span>
+      <span class="text-sm font-bold">{$_("apiDelayLabel")}</span>
       <DocsLink href={docs.apiDelay} />
     </p>
     <input
+      id="api-delay"
+      name="api-delay"
       disabled={$workingModeWritable !== "api"}
       type="number"
       placeholder="ms"

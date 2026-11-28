@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { _ } from "svelte-i18n";
   import YoutubeIcon from "./icons/Video.svelte";
   import { API_MODE_VIDEO_TUTORIAL_LINK, TUTORIAL_LINK } from "src/utils/constants";
   import { workingModeWritable } from "src/utils/storage";
@@ -27,5 +28,5 @@
   class="btn btn-outline btn-block btn-sm progress-bar"
 >
   <YoutubeIcon class="h-5 w-5" />
-  <span>{isAPI ? "Watch tutorial on API mode" : "Quick tutorial, 60 seconds."}</span>
+  <span>{isAPI ? $_("watchApiTutorial") : $_("quickTutorial")}</span>
 </a>
