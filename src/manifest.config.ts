@@ -19,10 +19,11 @@ const isChrome = browserName === "chrome";
 
 export default defineManifest({
   manifest_version: 3,
-  name: "Youtube Subscriptions Transfer",
-  description: "Transferring subscriptions from one YouTube account to another",
+  name: "SubTransfer for YouTube (VN)",
+  description:
+    "Transfer YouTube subscriptions between accounts with full Vietnamese & Unicode handle support",
   version: `${major}.${minor}.${patch}`,
-  homepage_url: "https://biplobsd.github.io/apps/view/yst.md",
+  homepage_url: "https://github.com/Mvt1927/yst",
   icons: {
     "16": "src/assets/icons/icon16.png",
     "32": "src/assets/icons/icon32.png",
@@ -67,6 +68,16 @@ export default defineManifest({
     "unlimitedStorage",
     ...(isChrome ? ["sidePanel"] : []),
   ] as chrome.runtime.ManifestPermission[],
+  ...(isChrome
+    ? {}
+    : {
+        browser_specific_settings: {
+          gecko: {
+            id: "subtransfer-vn@mvt1927.github.io",
+            strict_min_version: "109.0",
+          },
+        },
+      }),
   ...(isDev
     ? {
       host_permissions: ["<all_urls>"],
